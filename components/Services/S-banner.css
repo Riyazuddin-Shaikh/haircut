@@ -1,0 +1,220 @@
+.s-banner {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 32px;
+  width: 100%;
+  min-height: calc(100svh - 81px);
+  padding: 48px clamp(16px, 6vw, 96px);
+  overflow: hidden;
+  background: radial-gradient(circle at 75% 45%, #2e2116, #0c0908 60%);
+}
+
+/* Peeche bada outline text */
+.s-word {
+  position: absolute;
+  bottom: -0.15em;
+  left: 50%;
+  transform: translateX(-50%);
+  font-family: Georgia, serif;
+  font-size: 17vw;
+  line-height: 1;
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(212, 175, 106, 0.18);
+  pointer-events: none;
+}
+
+.s-text,
+.s-stage {
+  position: relative;
+  min-width: 0;
+}
+
+.s-text p {
+  color: var(--accent);
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  font-size: 0.8rem;
+}
+
+.s-text h1 {
+  margin: 18px 0;
+  font-family: Georgia, serif;
+  font-size: clamp(2.6rem, 5.5vw, 5rem);
+  line-height: 1.08;
+}
+
+.s-text em { color: var(--accent); }
+.s-text > span { color: var(--muted); }
+
+.s-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 28px;
+  margin-top: 34px;
+}
+
+/* Tirchi stripes wala button */
+.s-btn {
+  padding: 16px 36px;
+  border: 1px solid var(--accent);
+  font-weight: 700;
+  background: repeating-linear-gradient(
+    -45deg,
+    transparent 0 8px,
+    rgba(212, 175, 106, 0.35) 8px 16px
+  );
+  background-size: 200% 100%;
+  transition: background-position 0.8s linear, color 0.3s ease;
+}
+
+.s-btn:hover {
+  background-position: 68px 0;
+  color: #fff0c9;
+}
+
+.s-link {
+  padding-bottom: 4px;
+  border-bottom: 1px solid var(--accent);
+}
+
+.s-stage { text-align: center; }
+
+.s-canvas {
+  height: min(580px, 68svh);
+  touch-action: pan-y;
+}
+
+.s-canvas canvas { display: block; }
+
+.s-stage strong {
+  display: block;
+  font-family: Georgia, serif;
+  font-style: italic;
+  font-size: 1.5rem;
+  color: var(--accent);
+  animation: s-fade 0.8s ease;
+}
+
+@keyframes s-fade {
+  from { opacity: 0; letter-spacing: 0.3em; }
+}
+
+/* 481px se 900px (Tablets / Large Phones) */
+/* 481px se 900px (Tablets / Large Phones) */
+@media (min-width: 481px) and (max-width: 900px) {
+  .s-banner {
+    grid-template-columns: minmax(0, 1fr);
+    min-height: 0;
+    gap: 28px;
+    padding: 36px 24px 56px;
+    text-align: left;
+  }
+
+  .s-word {
+    font-size: clamp(3.5rem, 14vw, 7rem);
+    bottom: 0;
+    white-space: nowrap;
+  }
+
+  .s-stage {
+    order: -1;
+    text-align: left;
+  }
+
+  .s-canvas {
+    height: 380px;
+  }
+
+  .s-text {
+    order: 1;
+  }
+
+  .s-actions {
+    flex-direction: row;
+    flex-wrap: nowrap;
+    justify-content: flex-start;
+    align-items: center;
+    gap: 18px;
+    margin-top: 24px;
+  }
+
+  .s-btn {
+    width: auto;
+    padding: 13px 24px;
+    font-size: 0.95rem;
+    white-space: nowrap;
+  }
+
+  .s-link {
+    white-space: nowrap;
+  }
+}
+
+/* 0px se 480px (Small Mobile) */
+@media (max-width: 480px) {
+  .s-banner {
+    grid-template-columns: minmax(0, 1fr);
+    min-height: 0;
+    gap: 22px;
+    padding: 24px 16px 44px;
+    text-align: left;
+  }
+
+  .s-word {
+    font-size: 13vw;
+    bottom: 0;
+    white-space: nowrap;
+    max-width: 100%;
+  }
+
+  .s-stage {
+    order: -1;
+    text-align: left;
+  }
+
+  .s-canvas {
+    height: 300px;
+  }
+
+  .s-stage strong {
+    font-size: 1.2rem;
+  }
+
+  .s-text {
+    order: 1;
+  }
+
+  .s-text p {
+    letter-spacing: 0.16em;
+    font-size: 0.72rem;
+  }
+
+  .s-text h1 {
+    margin: 12px 0;
+    font-size: 2.2rem;
+  }
+
+  .s-actions {
+    flex-direction: row;
+    flex-wrap: nowrap;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 14px;
+    margin-top: 20px;
+  }
+
+  .s-btn {
+    width: auto;
+    padding: 11px 18px;
+    font-size: 0.85rem;
+    white-space: nowrap;
+  }
+
+  .s-link {
+    font-size: 0.88rem;
+    white-space: nowrap;
+  }
+}

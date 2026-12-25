@@ -1,0 +1,198 @@
+.st-profiles {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 100px clamp(16px, 6vw, 96px);
+  text-align: center;
+  background: linear-gradient(180deg, #0f0c0a, #1d150f);
+  overflow-x: hidden;
+}
+
+.st-profiles *,
+.st-profiles *::before,
+.st-profiles *::after {
+  box-sizing: border-box;
+}
+
+.st-profiles h2 {
+  font-family: Georgia, serif;
+  font-size: clamp(2.2rem, 4.5vw, 3.8rem);
+}
+
+.st-profiles em { color: var(--accent); }
+
+.st-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin: 36px 0;
+}
+
+.st-tabs button {
+  padding: 12px 22px;
+  border: 1px solid var(--border);
+  background: none;
+  cursor: pointer;
+  transition: border-color 0.3s ease, color 0.3s ease;
+}
+
+.st-tabs button[aria-pressed="true"] {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.st-profile {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 40px;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.st-chart {
+  min-width: 0;
+  height: 480px;
+}
+
+.st-chart canvas {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+}
+
+.st-info {
+  text-align: left;
+  min-width: 0;
+  animation: st-in 0.6s ease;
+}
+
+@keyframes st-in {
+  from { opacity: 0; transform: translateX(40px); }
+}
+
+.st-info small {
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.st-info h3 {
+  margin: 10px 0;
+  font-family: Georgia, serif;
+  font-size: 2.4rem;
+}
+
+.st-info p {
+  margin-bottom: 12px;
+  color: var(--muted);
+}
+
+/* Glow pulse button */
+.st-info a {
+  display: inline-block;
+  margin-top: 18px;
+  padding: 15px 32px;
+  border-radius: 8px;
+  background: var(--accent);
+  color: #1a140d;
+  font-weight: 700;
+}
+
+.st-info a:hover { animation: st-pulse 1.2s ease infinite; }
+
+@keyframes st-pulse {
+  from { box-shadow: 0 0 0 0 rgba(212, 175, 106, 0.6); }
+  to { box-shadow: 0 0 0 18px rgba(212, 175, 106, 0); }
+}
+
+/* 481px se 900px (Tablets / Large Phones) */
+@media (min-width: 481px) and (max-width: 900px) {
+  .st-profiles {
+    padding: 64px 24px;
+  }
+
+  .st-tabs {
+    margin: 28px 0 32px;
+    gap: 8px;
+  }
+
+  .st-tabs button {
+    padding: 10px 18px;
+    font-size: 0.92rem;
+  }
+
+  .st-profile {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 28px;
+  }
+
+  .st-chart {
+    width: 100%;
+    height: 360px;
+  }
+
+  .st-info {
+    text-align: left;
+  }
+
+  .st-info h3 {
+    font-size: 2rem;
+  }
+}
+
+/* 0px se 480px (Small Mobile) */
+@media (max-width: 480px) {
+  .st-profiles {
+    padding: 48px 16px;
+  }
+
+  .st-profiles h2 {
+    font-size: 1.95rem;
+  }
+
+  .st-tabs {
+    margin: 20px 0 24px;
+    gap: 6px;
+  }
+
+  .st-tabs button {
+    padding: 8px 14px;
+    font-size: 0.85rem;
+  }
+
+  .st-profile {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px;
+  }
+
+  .st-chart {
+    width: 100%;
+    height: 290px;
+  }
+
+  .st-info {
+    text-align: left;
+  }
+
+  .st-info small {
+    letter-spacing: 0.16em;
+    font-size: 0.72rem;
+  }
+
+  .st-info h3 {
+    margin: 8px 0;
+    font-size: 1.7rem;
+  }
+
+  .st-info p {
+    font-size: 0.92rem;
+    line-height: 1.6;
+  }
+
+  .st-info a {
+    margin-top: 14px;
+    padding: 12px 24px;
+    font-size: 0.9rem;
+  }
+}

@@ -1,0 +1,242 @@
+.colour {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 56px;
+  padding: 100px clamp(16px, 6vw, 96px);
+  background: radial-gradient(circle at 75% 50%, #35261a, #0f0c0a 65%);
+  scroll-margin-top: 81px;
+}
+
+.colour-text > p {
+  color: var(--accent);
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  font-size: 0.8rem;
+}
+
+.colour h2 {
+  margin: 12px 0 18px;
+  font-family: Georgia, serif;
+  font-size: clamp(2.2rem, 4.5vw, 3.8rem);
+  line-height: 1.1;
+}
+
+.colour h2 em { color: var(--accent); }
+.colour-para { color: var(--muted); }
+
+.colour-shades {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 30px 0;
+}
+
+.colour-shades button {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 18px 10px 10px;
+  border-radius: 40px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  cursor: pointer;
+  transition: border-color 0.3s ease, transform 0.3s ease;
+}
+
+.colour-shades i {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+}
+
+.colour-shades button:hover { transform: translateY(-3px); }
+.colour-shades button[aria-pressed="true"] { border-color: var(--accent); }
+
+.colour-slider {
+  display: block;
+  max-width: 380px;
+  color: var(--muted);
+}
+
+.colour-slider input {
+  display: block;
+  width: 100%;
+  margin-top: 8px;
+  accent-color: var(--accent);
+}
+
+.colour-models {
+  display: flex;
+  gap: 12px;
+  margin-top: 28px;
+}
+
+.colour-models button {
+  width: 72px;
+  height: 90px;
+  padding: 3px;
+  border: 1px solid transparent;
+  background: none;
+  cursor: pointer;
+}
+
+.colour-models button[aria-pressed="true"] { border-color: var(--accent); }
+
+.colour-models img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.colour-stage {
+  position: relative;
+  width: 100%;
+  max-width: 500px;
+  justify-self: center;
+  padding: 10px;
+  border: 1px solid var(--accent);
+  border-radius: 260px 260px 12px 12px;
+  box-shadow: 0 40px 90px rgba(0, 0, 0, 0.65);
+}
+
+.colour-canvas {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  border-radius: 250px 250px 6px 6px;
+}
+
+.colour-canvas canvas { display: block; }
+
+.colour-status {
+  position: absolute;
+  inset: auto 20px 24px;
+  text-align: center;
+  padding: 10px;
+  background: rgba(0, 0, 0, 0.7);
+}
+
+/* 481px se 900px (Tablets / Large Phones) */
+@media (min-width: 481px) and (max-width: 900px) {
+  .colour {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 28px;
+    padding: 64px 24px;
+  }
+
+  .colour-text {
+    display: contents;
+  }
+
+  .colour-text > p,
+  .colour h2,
+  .colour-para,
+  .colour-shades,
+  .colour-slider {
+    order: 1;
+  }
+
+  .colour-stage {
+    order: 2;
+    max-width: 420px;
+    border-radius: 210px 210px 12px 12px;
+  }
+
+  .colour-canvas {
+    border-radius: 200px 200px 6px 6px;
+  }
+
+  .colour-models {
+    order: 3;
+    flex-wrap: wrap;
+    margin-top: 0;
+  }
+
+  .colour-slider {
+    max-width: 100%;
+  }
+}
+
+/* 0px se 480px (Small Mobile) */
+@media (max-width: 480px) {
+  .colour {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 22px;
+    padding: 48px 16px;
+  }
+
+  .colour-text {
+    display: contents;
+  }
+
+  .colour-text > p,
+  .colour h2,
+  .colour-para,
+  .colour-shades,
+  .colour-slider {
+    order: 1;
+  }
+
+  .colour-text > p {
+    letter-spacing: 0.2em;
+    font-size: 0.72rem;
+  }
+
+  .colour h2 {
+    font-size: 2rem;
+  }
+
+  .colour-shades {
+    gap: 8px;
+    margin: 18px 0;
+  }
+
+  .colour-shades button {
+    padding: 8px 14px 8px 8px;
+    font-size: 0.9rem;
+  }
+
+  .colour-shades i {
+    width: 22px;
+    height: 22px;
+  }
+
+  .colour-slider {
+    max-width: 100%;
+  }
+
+  .colour-stage {
+    order: 2;
+    max-width: 340px;
+    padding: 8px;
+    border-radius: 170px 170px 12px 12px;
+    box-shadow: 0 24px 56px rgba(0, 0, 0, 0.6);
+  }
+
+  .colour-canvas {
+    border-radius: 162px 162px 6px 6px;
+  }
+
+  .colour-status {
+    inset: auto 14px 16px;
+    padding: 8px 10px;
+    font-size: 0.85rem;
+  }
+
+  .colour-models {
+    order: 3;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 0;
+  }
+
+  .colour-models button {
+    width: 60px;
+    height: 76px;
+  }
+}

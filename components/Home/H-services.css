@@ -1,0 +1,242 @@
+.services {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 100px clamp(16px, 6vw, 96px);
+  background: linear-gradient(180deg, #17110e, #0f0c0a);
+  scroll-margin-top: 81px;
+  overflow-x: hidden;
+}
+
+.services *,
+.services *::before,
+.services *::after {
+  box-sizing: border-box;
+}
+
+.services-head {
+  text-align: center;
+  margin-bottom: 56px;
+}
+
+.services-head p {
+  color: var(--accent);
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  font-size: 0.8rem;
+}
+
+.services-head h2 {
+  margin-top: 10px;
+  font-family: Georgia, serif;
+  font-size: clamp(2.2rem, 4.5vw, 3.8rem);
+}
+
+.services-head em {
+  color: var(--accent);
+}
+
+.services-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  gap: 48px;
+  align-items: center;
+  width: 100%;
+}
+
+.services-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  min-width: 0;
+}
+
+.services-list button {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  padding: 26px 20px;
+  text-align: left;
+  cursor: pointer;
+  border: 0;
+  border-bottom: 1px solid var(--border);
+  background: linear-gradient(90deg, rgba(212, 175, 106, 0.18), transparent)
+    left / 0% 100% no-repeat;
+  transition: background-size 0.5s ease, transform 0.35s ease;
+}
+
+.services-list button[aria-pressed="true"] {
+  background-size: 100% 100%;
+  transform: translateX(10px);
+}
+
+.service-num {
+  flex-shrink: 0;
+  font-family: Georgia, serif;
+  font-style: italic;
+  color: var(--accent);
+}
+
+.service-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.service-info strong {
+  display: block;
+  font-family: Georgia, serif;
+  font-size: 1.5rem;
+  overflow-wrap: break-word;
+}
+
+.services-list small {
+  display: block;
+  margin-top: 4px;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+.service-price {
+  flex-shrink: 0;
+  text-align: right;
+  font-size: 1.25rem;
+  color: var(--accent);
+  white-space: nowrap;
+}
+
+.services-stage {
+  width: 100%;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  border: 1px solid var(--border);
+  border-radius: 240px 240px 16px 16px;
+  background: radial-gradient(circle at 50% 40%, rgba(212, 175, 106, 0.2), transparent 65%);
+  padding-bottom: 28px;
+  overflow: hidden;
+}
+
+.services-canvas {
+  width: 100%;
+  height: 440px;
+}
+
+.services-canvas canvas {
+  display: block;
+  max-width: 100%;
+}
+
+.services-book {
+  padding: 14px 30px;
+  border: 1px solid var(--accent);
+  border-radius: 40px;
+  font-weight: 700;
+  background: linear-gradient(var(--accent), var(--accent)) center / 0% 100% no-repeat;
+  transition: background-size 0.4s ease, color 0.4s ease, letter-spacing 0.4s ease;
+}
+
+.services-book:hover {
+  background-size: 100% 100%;
+  color: #1a140d;
+  letter-spacing: 0.06em;
+}
+
+/* 481px se 900px (Tablets / Large Phones) */
+@media (min-width: 481px) and (max-width: 900px) {
+  .services {
+    padding: 64px 24px;
+  }
+
+  .services-head {
+    margin-bottom: 40px;
+  }
+
+  .services-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 32px;
+  }
+
+  .services-stage {
+    order: -1;
+    border-radius: 180px 180px 16px 16px;
+  }
+
+  .services-canvas {
+    height: 360px;
+  }
+
+  .services-list button {
+    gap: 16px;
+    padding: 20px 12px;
+  }
+
+  .services-list button[aria-pressed="true"] {
+    transform: none;
+  }
+
+  .service-info strong {
+    font-size: 1.25rem;
+  }
+}
+
+/* 0px se 480px (Small Mobile) */
+@media (max-width: 480px) {
+  .services {
+    padding: 48px 16px;
+  }
+
+  .services-head {
+    margin-bottom: 28px;
+  }
+
+  .services-head p {
+    letter-spacing: 0.2em;
+    font-size: 0.72rem;
+  }
+
+  .services-head h2 {
+    font-size: 1.9rem;
+  }
+
+  .services-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+  }
+
+  .services-stage {
+    order: -1;
+    border-radius: 140px 140px 14px 14px;
+    padding-bottom: 22px;
+  }
+
+  .services-canvas {
+    height: 280px;
+  }
+
+  .services-list button {
+    gap: 12px;
+    padding: 18px 8px;
+  }
+
+  .services-list button[aria-pressed="true"] {
+    transform: none;
+  }
+
+  .service-info strong {
+    font-size: 1.05rem;
+  }
+
+  .services-list small {
+    font-size: 0.8rem;
+  }
+
+  .service-price {
+    font-size: 1rem;
+  }
+
+  .services-book {
+    padding: 12px 24px;
+    font-size: 0.9rem;
+  }
+}
